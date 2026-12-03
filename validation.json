@@ -1,0 +1,15 @@
+{
+  "cluster_count": 20,
+  "boundary_feature_count": 1,
+  "candidate_features_in_snapshot": 1967,
+  "valid_cluster_geometries": 20,
+  "underlying_selected_patches": 127,
+  "underlying_patch_area_km2": 12.6569,
+  "deeper_core_area_km2": 6.7536,
+  "javascript_syntax": "passed for app, embedded data and Leaflet",
+  "python_syntax": "passed",
+  "local_html_assets": "all present",
+  "private_storage_links_in_public_package": false,
+  "browser_render_test": "not performed in this build",
+  "date": "2026-12-04"
+}

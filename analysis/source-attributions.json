@@ -1,0 +1,352 @@
+[
+  {
+    "role": "study_boundary",
+    "id": "89b737db-6e5b-485f-b0ce-4ca894d3b06d",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "r12430376@8",
+        "update_time": "2026-10-18T19:11:30Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-09T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "e9b03334-aec0-341c-85e1-6beec6d4cdb5",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "r9323456@403",
+        "update_time": "2026-10-18T19:11:30.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "8f94f5af-398c-3c1a-90f9-c0fb1b169e06",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1184245571@1",
+        "update_time": "2023-06-22T15:25:23.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "249e3612-6293-3063-bf30-3c7f83195a29",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1184245572@1",
+        "update_time": "2023-06-22T15:25:23.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "2029ef75-a34a-3778-a8a9-ec8dcaa6bf00",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w647451005@8",
+        "update_time": "2026-02-06T06:23:50.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "f33c24fe-5836-3c01-a89f-14e77f65ff48",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1193957052@1",
+        "update_time": "2023-08-02T10:16:25.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "7ad17f22-e808-3071-a7a3-3aa5ea42ed7d",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w340065590@3",
+        "update_time": "2023-08-02T10:16:25.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "62966407-fcdd-33fb-b810-b06f66ae5b9f",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "n11870047782@1",
+        "update_time": "2024-04-30T21:47:42.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "4fa9c996-1967-30a5-b2a6-3510f0d95415",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w385487791@1",
+        "update_time": "2015-12-11T21:45:11.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "8ea9b372-3369-34bf-aae6-4df1bb378cf8",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w388971552@1",
+        "update_time": "2016-01-01T04:34:35.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "86b90dee-fb20-3282-a8f3-d28388780b75",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "r5817128@8",
+        "update_time": "2021-04-16T17:39:21.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "d243abb7-a05b-3512-8148-93d5cf4f7b26",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1474609857@1",
+        "update_time": "2026-02-06T06:23:50.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "03bdbf21-a016-3575-9f46-8babb93c4bc0",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1176651408@1",
+        "update_time": "2023-05-27T20:06:13.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "863053ef-0436-3f9f-9d31-8d7544b0efce",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1183927533@1",
+        "update_time": "2023-06-21T13:28:51.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "91347c9a-5d20-3a0c-ac7e-fa151279f386",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1176651400@1",
+        "update_time": "2023-05-27T20:06:13.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "a0f3eb8b-746c-35a8-ad49-064e086c20f9",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w95600235@2",
+        "update_time": "2025-01-06T10:38:13.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "bda673ec-ad30-3d79-83db-5cc2ddb165d9",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w385487798@1",
+        "update_time": "2015-12-11T21:45:12.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "821bb38b-97cb-3fa1-aa8e-b05e14ba57d2",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w975823713@3",
+        "update_time": "2022-04-11T10:49:17.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "b6fdcc2a-2f3d-3929-8087-2a1209566738",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w806568616@6",
+        "update_time": "2025-05-13T09:06:56.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "43c3c477-94e9-3acd-95ec-905067edbf23",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1466261932@1",
+        "update_time": "2026-01-11T17:05:25.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "c90a450f-4cfd-3d96-8052-3d7cd53d0c1c",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "record_id": "w1474609856@1",
+        "update_time": "2026-02-06T06:23:50.000Z",
+        "provider": "osm",
+        "resource": "planet",
+        "version": "2026-11-01T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "role": "water_exclusion",
+    "id": "9ce70118-7d8e-31b1-b931-c5258501eb9a",
+    "sources": [
+      {
+        "property": "",
+        "dataset": "OpenStreetMap",
+        "license": "ODbL-1.0",
+        "provider": "osm",
+        "resource": "coastlines",
+        "version": "2026-10-19"
+      }
+    ]
+  }
+]
