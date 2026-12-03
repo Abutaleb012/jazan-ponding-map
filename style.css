@@ -130,7 +130,10 @@ dialog .small{font-size:12px;color:var(--dune)}
   .panel-body{padding:14px 18px 18px}
   .intro h1{font-size:23px}
   .basemap-switch{top:10px;right:10px}
-  .detail{left:10px;right:10px;width:auto;bottom:auto;top:56px}
+  .panel{background:rgba(11,38,46,.97)}
+  .detail{left:10px;right:10px;width:auto;top:auto;bottom:58px;max-height:58vh;overflow-y:auto;padding:14px 16px;background:rgba(11,38,46,.97)}
+  .detail-stats dd{font-size:18px}
+  .panel.is-collapsed{padding-bottom:10px}
   .leaflet-control-attribution{max-width:100vw}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

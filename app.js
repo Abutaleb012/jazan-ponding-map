@@ -6,6 +6,7 @@ var $=function(id){return document.getElementById(id);};
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var isFile=window.location.protocol==='file:';
 var mobile=function(){return window.innerWidth<=760;};
+var sheet=$('panel'),toggle=$('sheet-toggle');
 
 // ---------- classification: ground deeper than 1 m (ha) ----------
 var breaks=[10,20,50];
@@ -158,8 +159,9 @@ function select(r,fly){
  var lb=$('lbl-'+r);if(lb)lb.classList.add('is-active');
  rows[r].scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'});
  showDetail(byRank[r].feature.properties);
+ if(mobile())setCollapsed(true);
  if(fly){var o=viewPad();o.maxZoom=15;o.duration=.9;
-  if(!mobile())o.paddingBottomRight=[380,30];
+  o.paddingBottomRight=mobile()?[16,Math.min(420,Math.round(window.innerHeight*.55))]:[380,30];
   if(reduceMotion)map.fitBounds(byRank[r].getBounds(),o);else map.flyToBounds(byRank[r].getBounds(),o);}
  history.replaceState(null,'','#zone-'+r);
 }
@@ -201,8 +203,8 @@ $('show-labels').addEventListener('change',function(){if(this.checked)labelGroup
 function labelVisibility(){var z=map.getZoom();document.body.classList.toggle('labels-off',z<10);document.body.classList.toggle('labels-small',z<11.75);}
 map.on('zoomend',labelVisibility);
 var about=$('about');$('open-about').addEventListener('click',function(){about.showModal();});
-var sheet=$('panel'),toggle=$('sheet-toggle');
-toggle.addEventListener('click',function(){var c=sheet.classList.toggle('is-collapsed');toggle.setAttribute('aria-expanded',String(!c));toggle.textContent=c?'Show guide':'Hide guide';});
+function setCollapsed(c){sheet.classList.toggle('is-collapsed',c);toggle.setAttribute('aria-expanded',String(!c));toggle.textContent=c?'Show guide':'Hide guide';}
+toggle.addEventListener('click',function(){var c=!sheet.classList.contains('is-collapsed');setCollapsed(c);if(!c&&mobile()&&active!=null)select(null);});
 
 // ---------- opening: zones arrive in rank order, bars grow to match ----------
 map.fitBounds(mainland,viewPad());labelVisibility();
