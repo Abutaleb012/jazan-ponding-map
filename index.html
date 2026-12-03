@@ -1,8 +1,115 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="author" content="Ali Abutaleb, PhD"><meta name="description" content="Preliminary terrain-derived rainwater ponding priority clusters in Jazan, Saudi Arabia, by Ali Abutaleb, PhD. Not a flood prediction."><title>Jazan ponding priority clusters | Ali Abutaleb, PhD</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=2"></head>
-<body><header><h1>Jazan ponding priority clusters</h1><p>20 generalized priority zones, based on approximately 30 m terrain. No terrain routes or asset overlays.</p><p class="byline">Map design and geospatial analysis by <a href="https://www.linkedin.com/in/ali-abutalebphdaremotesensing/">Ali Abutaleb, PhD</a>, Remote Sensing and Geospatial Intelligence | <a href="https://github.com/Abutaleb012">GitHub</a></p></header>
-<main><section id="map" aria-label="Interactive map of Jazan ponding priority areas"></section><aside aria-label="Map legend and controls"><h2>Read the map</h2><p>Shading shows <strong>deeper-core area</strong> within each cluster. It does not show flood probability or expected water depth.</p><div id="legend"></div><p class="outline-key">Dashed outline: study area</p><button id="fit-study" type="button">Show whole study area</button><button id="fit-clusters" type="button">Show all clusters</button><label><input id="show-boundary" type="checkbox" checked> Show study boundary</label>
-<fieldset class="basemaps"><legend>Background</legend><label><input type="radio" name="basemap" value="satellite" checked> <span id="sat-label">Satellite imagery</span></label><label><input type="radio" name="basemap" value="streets"> Street map</label><label><input type="radio" name="basemap" value="none"> None</label></fieldset>
-<p class="small">Click a cluster for its rank and underlying low-spot area. Background imagery requires internet. Polygons work offline.</p><div id="tile-status" role="status" class="small"></div><h2>Downloads</h2><p><a href="data/ponding-clusters.geojson" download>Clusters (GeoJSON)</a><br><a href="data/study-boundary.geojson" download>Boundary (GeoJSON)</a><br><a href="data/cluster-summary.csv" download>Cluster table (CSV)</a><br><a href="README.md">Instructions</a> | <a href="METHODOLOGY.md">Method</a></p><h2>Author</h2><p class="small"><strong>Ali Abutaleb, PhD</strong><br>Study design, terrain analysis in Wherobots (Apache Sedona), clustering and web map.<br>Please cite: Abutaleb, A. (2026). <em>Jazan ponding priority clusters</em> [Web map]. https://abutaleb012.github.io/jazan-ponding-map/</p></aside></main>
-<section class="notice"><strong>Screening only.</strong> These are terrain-derived inspection priorities, not observed flooding or exact flood boundaries. Outlines include some ground between low spots. No storm rainfall, drainage capacity, infiltration, complete upstream wadi flows or tides were modeled. Unmarked areas can flood.</section>
-<footer>&copy; 2026 Ali Abutaleb, PhD. Map design and analysis by Ali Abutaleb, PhD, prepared with Wherobots. Terrain: Ho &amp; Hengl, GEDTM30, distributed by OpenTopography, CC BY 4.0. Boundary and water sources: &copy; OpenStreetMap contributors via Overture Maps Foundation, ODbL 1.0. Satellite imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community (or Google, when enabled). <a href="ATTRIBUTION.md">Credits and licenses</a>.</footer><noscript>Enable JavaScript to display the map. GeoJSON files remain available in the data folder.</noscript><script src="vendor/leaflet.js"></script><script src="config.js?v=2"></script><script src="data/map-data.js"></script><script src="app.js?v=2"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Ali Abutaleb, PhD">
+<meta name="description" content="Where rainwater is likely to pond in Jazan, Saudi Arabia: 20 terrain-derived priority zones mapped by Ali Abutaleb, PhD, with Wherobots. Screening map, not a flood prediction.">
+<meta property="og:title" content="Where Jazan's low ground holds water">
+<meta property="og:description" content="20 terrain-derived ponding priority zones in Jazan, mapped by Ali Abutaleb, PhD.">
+<title>Where Jazan's low ground holds water | Ali Abutaleb, PhD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div id="map" role="region" aria-label="Interactive map of ponding priority zones in Jazan"></div>
+
+<aside class="panel" id="panel" aria-label="Map guide">
+  <button class="sheet-toggle" id="sheet-toggle" type="button" aria-expanded="true" aria-controls="panel-body">Hide guide</button>
+  <div class="panel-body" id="panel-body">
+    <header class="intro">
+      <h1>Where Jazan&rsquo;s low ground holds water</h1>
+      <p class="lede" id="lede">Terrain depressions across Jazan governorate, grouped into 20 zones worth inspecting first after heavy rain.</p>
+      <p class="byline">Mapped by <a href="https://www.linkedin.com/in/ali-abutalebphdaremotesensing/">Ali Abutaleb, PhD</a></p>
+    </header>
+
+    <section class="key" aria-labelledby="key-title">
+      <h2 id="key-title">Ground deeper than 1 m in each zone, in hectares</h2>
+      <div class="ramp" id="ramp"></div>
+      <p class="key-note">Darker blue means more deep low ground. It is not a flood probability.</p>
+    </section>
+
+    <section class="ranking" aria-labelledby="rank-title">
+      <div class="ranking-head">
+        <h2 id="rank-title">Zones by deep low ground</h2>
+        <span class="unit">hectares</span>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
+    </section>
+
+    <section class="tools" aria-label="View options">
+      <div class="tool-row">
+        <button type="button" id="fit-study">Whole study area</button>
+        <button type="button" id="fit-clusters">All zones</button>
+      </div>
+      <label class="check"><input id="show-boundary" type="checkbox" checked> Study area outline and shading</label>
+      <label class="check"><input id="show-labels" type="checkbox" checked> Zone numbers</label>
+      <div id="tile-status" role="status" class="status"></div>
+    </section>
+
+    <footer class="credit">
+      <p><strong>Ali Abutaleb, PhD</strong>, Remote Sensing and Geospatial Intelligence. Study design, terrain analysis in Wherobots (Apache Sedona), clustering and cartography.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/ali-abutalebphdaremotesensing/">LinkedIn</a> <a href="https://github.com/Abutaleb012/jazan-ponding-map">Source on GitHub</a> <button type="button" class="linklike" id="open-about">Method and limits</button></p>
+      <p class="cite">Cite as: Abutaleb, A. (2026). <em>Jazan ponding priority clusters</em> [Web map]. abutaleb012.github.io/jazan-ponding-map</p>
+    </footer>
+  </div>
+</aside>
+
+<div class="basemap-switch" role="radiogroup" aria-label="Background map">
+  <label><input type="radio" name="basemap" value="satellite" checked><span id="sat-label">Satellite</span></label>
+  <label><input type="radio" name="basemap" value="streets"><span>Streets</span></label>
+  <label><input type="radio" name="basemap" value="none"><span>None</span></label>
+</div>
+
+<section class="detail" id="detail" aria-live="polite" hidden>
+  <button type="button" class="detail-close" id="detail-close" aria-label="Close zone details">&times;</button>
+  <div class="detail-head">
+    <span class="detail-rank" id="d-rank"></span>
+    <div>
+      <h2 id="d-title"></h2>
+      <p id="d-sub"></p>
+    </div>
+  </div>
+  <dl class="detail-stats">
+    <div><dt>Deep low ground (over 1 m)</dt><dd id="d-deep"></dd></div>
+    <div><dt>All low ground in the zone</dt><dd id="d-area"></dd></div>
+    <div><dt>Separate low spots</dt><dd id="d-patches"></dd></div>
+    <div><dt>Average terrain depth</dt><dd id="d-depth"></dd></div>
+  </dl>
+  <div class="share">
+    <div class="share-bar"><span id="d-share-fill"></span></div>
+    <p id="d-share"></p>
+  </div>
+  <p class="persist" id="d-persist"></p>
+  <div class="detail-nav">
+    <button type="button" id="d-prev">Previous zone</button>
+    <button type="button" id="d-next">Next zone</button>
+  </div>
+</section>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog"><button class="detail-close" aria-label="Close">&times;</button></form>
+  <h2 id="about-title">How this map was made</h2>
+  <p>Ali Abutaleb, PhD, built this screening map in Wherobots (Apache Sedona) from the GEDTM30 bare-earth terrain model, at about 30 m resolution. Depressions were filled with the Priority-Flood method. Low spots at least 0.5 m deep that held up after smoothing were kept. Nearby low spots within about 200 m were grouped, and the zones were ranked by how much of their ground sits more than 1 m below its surroundings.</p>
+  <h3>What it does not show</h3>
+  <ul>
+    <li>No rainfall, drainage, infiltration, tides or full wadi flows were modeled.</li>
+    <li>Terrain depth is not water depth, and rank is not flood likelihood.</li>
+    <li>30 m terrain misses curbs, drains, culverts and recent construction. Places outside the zones can flood.</li>
+    <li>Use it to decide where to look first, not for engineering design or property safety decisions.</li>
+  </ul>
+  <p>Full details: <a href="METHODOLOGY.md">method</a>, <a href="ATTRIBUTION.md">data credits and licenses</a>, <a href="README.md">how to reuse</a>. Downloads: <a href="data/ponding-clusters.geojson" download>zones (GeoJSON)</a>, <a href="data/study-boundary.geojson" download>study area (GeoJSON)</a>, <a href="data/cluster-summary.csv" download>table (CSV)</a>.</p>
+  <p class="small">Terrain: Ho &amp; Hengl, GEDTM30, OpenTopography, CC BY 4.0. Boundary and water: &copy; OpenStreetMap contributors via Overture Maps Foundation, ODbL 1.0. Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community, or Google when enabled.</p>
+</dialog>
+
+<noscript><p class="noscript">Turn on JavaScript to see the map. The data files are in the data folder.</p></noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="config.js?v=3"></script>
+<script src="data/map-data.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
