@@ -1,5 +1,7 @@
 # Method and limitations
 
+Author: Ali Abutaleb, PhD. Analysis performed in Wherobots (Apache Sedona).
+
 ## Question
 Identify terrain-based inspection priority areas for rainwater ponding within the approved Jazan governorate boundary. This is a screening analysis, not observed inundation or a calibrated flood model.
 

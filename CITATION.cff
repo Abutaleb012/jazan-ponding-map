@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this map or its data, please cite it as below."
+title: "Jazan ponding priority clusters"
+type: dataset
+authors:
+  - family-names: Abutaleb
+    given-names: Ali
+    affiliation: "Remote Sensing and Geospatial Intelligence consultant"
+date-released: 2026-12-04
+url: "https://abutaleb012.github.io/jazan-ponding-map/"
+repository-code: "https://github.com/Abutaleb012/jazan-ponding-map"
+abstract: "Preliminary terrain-based rainwater ponding priority clusters for Jazan, Saudi Arabia, derived from GEDTM30 terrain with Wherobots (Apache Sedona). Screening product, not a flood prediction."
+keywords: [Jazan, Saudi Arabia, ponding, flood screening, terrain analysis, Wherobots, Apache Sedona, GIS]
