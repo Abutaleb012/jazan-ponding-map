@@ -22,14 +22,6 @@ The geometry and Leaflet library are local, so the polygons and outline work wit
 The default background is satellite imagery. Without any setup it uses Esri World Imagery (no key needed).
 To use **Google satellite imagery** instead, add a Google Maps Platform API key to `config.js` (instructions are inside the file). The map then loads Google tiles through the official Map Tiles API and shows the required Google attribution. Google charges for this API beyond its free monthly allowance, so restrict the key to this website. Do not replace this with unofficial Google or Google Earth tile URLs; Google's terms do not allow that.
 
-## Publish on GitHub Pages
-1. Create a GitHub repository, for example `jazan-ponding-map`. On GitHub Free, use a public repository for Pages.
-2. Upload the CONTENTS of the extracted folder, not the ZIP and not a second enclosing folder. `index.html` must be at the repository root. Preserve data/, vendor/, analysis/ and scripts/ subfolders. Include `.nojekyll` if your upload tool shows hidden files.
-3. Commit to main. Open Settings > Pages > Build and deployment > Source > Deploy from a branch. Choose main and / (root), then Save.
-4. Open the site address shown by GitHub after its deployment succeeds. Anyone with access to the public site can read and download its data.
-5. Keep the source credits, limitations, and third-party notices with the site.
-GitHub guide: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
 ## Files
 - index.html: website page.
 - config.js: basemap settings, including the optional Google API key.
