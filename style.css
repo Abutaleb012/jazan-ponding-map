@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map{position:fixed;inset:0;background:#0a1f26}
 .leaflet-container{font-family:var(--font)}
 /* quiet the imagery so the data reads first */
-.leaflet-tile-pane{filter:saturate(.8) brightness(.82) contrast(1.05)}
+.leaflet-tile-pane{filter:saturate(.95) brightness(1.08) contrast(1.04)}
 body.base-streets .leaflet-tile-pane{filter:saturate(.55) brightness(.9)}
 
 /* ---------- guide panel ---------- */

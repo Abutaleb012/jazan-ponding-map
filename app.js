@@ -84,7 +84,7 @@ var rings=boundary.features.reduce(function(a,f){var g=f.geometry;
  return a.concat(g.type==='MultiLineString'?g.coordinates:g.type==='LineString'?[g.coordinates]:[]);},[])
  .map(function(r){return r.map(function(c){return [c[1],c[0]];});});
 var world=[[-89,-179],[-89,179],[89,179],[89,-179]];
-var mask=L.polygon([world].concat(rings),{pane:'mask',stroke:false,fillColor:'#06171c',fillOpacity:.5,interactive:false,fillRule:'evenodd'});
+var mask=L.polygon([world].concat(rings),{pane:'mask',stroke:false,fillColor:'#06171c',fillOpacity:.62,interactive:false,fillRule:'evenodd'});
 var outline=L.polyline(rings,{pane:'boundary',color:'#f1e7d0',weight:1.6,opacity:.85,dashArray:'6 5',interactive:false});
 var studyGroup=L.layerGroup([mask,outline]).addTo(map);
 
